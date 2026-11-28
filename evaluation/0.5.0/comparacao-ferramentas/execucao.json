@@ -1,0 +1,52 @@
+{
+  "data": "2026-11-28",
+  "commit_protocolo": "4136275e6beb28739faf96c7cb169ad9201d3b41",
+  "gawd": {
+    "versao": "1.1.1",
+    "python": "3.12.2",
+    "ruamel.yaml": "0.19.1",
+    "sistema": "Windows"
+  },
+  "ravelact": {
+    "versao": "0.0.9",
+    "commit": "935c05ad03fcddb5f8351af6a44eb548e710e486",
+    "sistema": "Ubuntu 24.04.3 LTS (WSL, x86_64)",
+    "git": "2.43.0",
+    "sha256_executavel": "caed60cb621e6478343d7a4443aa60d5c980af82b31721f7a6c047651d91f8cf"
+  },
+  "casos": [
+    {
+      "caso": "E02",
+      "sha256_yaml": {
+        "before": "0e0929c558b9ccef57e098b0dcf586a767996547d54f204ae232ca1dee01ead5",
+        "after": "73c4865c26f16de28144dff5fcb0763a2da1dee7deee52db5a60127a8eab93a4"
+      },
+      "codigo_saida": {
+        "gawd": 0,
+        "ravelact": 0
+      }
+    },
+    {
+      "caso": "E05",
+      "sha256_yaml": {
+        "before": "65d2f211f2af402db43156257be9e4fa54f4060b91b8504644cb62a5b9897a86",
+        "after": "3e7ec86b1c1644cad6499f2e799058f94e2fc874572a1d7791e91f302ad9892a"
+      },
+      "codigo_saida": {
+        "gawd": 0,
+        "ravelact": 0
+      }
+    },
+    {
+      "caso": "E09",
+      "sha256_yaml": {
+        "before": "f25db99fe2e1786847f90a886df471b27fb4ea7e57ead9a471d69dc190791ba3",
+        "after": "718d04a20910b46539749126d5603f3ebf1a89240435b8d029dfd5293608824f"
+      },
+      "codigo_saida": {
+        "gawd": 0,
+        "ravelact": 0
+      }
+    }
+  ]
+}

@@ -60,6 +60,15 @@ O objeto `Workflow` conserva a origem, o YAML lido, os jobs normalizados, uma
 ordenação topológica e as limitações identificadas na modelagem. A normalização
 transforma, por exemplo, `needs: build` em uma lista de dependências.
 
+![Diagrama de classes do Pipeline Impact 0.5.0](figuras/classes-0.5.0.png)
+
+Em `model.py`, `parse()` usa `WorkflowLoader`, que estende
+`yaml.SafeLoader`, e devolve um objeto `Workflow`. A propriedade `edges`
+deriva as arestas dos valores em `jobs`. Os jobs e suas etapas são mantidos
+como estruturas de dados em dicionários e listas. `InputError` representa
+erros de entrada, e `UnsupportedCondition`, em `conditions.py`, sinaliza
+expressões fora do subconjunto interpretado. Ambas herdam de `ValueError`.
+
 Os arquivos devem usar UTF-8, com ou sem BOM. O carregador restringe o conteúdo
 a valores serializáveis em JSON, rejeitando datas YAML implícitas, binários,
 conjuntos, números não finitos e aliases recursivos. Uma data escrita entre

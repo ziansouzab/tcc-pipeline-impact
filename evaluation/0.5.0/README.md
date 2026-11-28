@@ -15,4 +15,6 @@ O script confere o commit contido no arquivo fonte e os hashes das entradas. A p
 
 Os contextos deste protocolo são simulados, inclusive quando a CLI é executada em um runner do GitHub Actions. As execuções do piloto com contexto do evento real são descritas na [documentação da integração](../../docs/PILOTO-AUDITORIA.md).
 
+A [comparação focal com gawd, ravelact e actionlint](comparacao-ferramentas/README.md) reúne os resultados dos pares E02, E05 e E09, as saídas JSON e as instruções de reprodução.
+
 Em 27/11/2026, a [reexecução no GitHub Actions](https://github.com/ziansouzab/tcc-pipeline-analizer/actions/runs/46019050274) confirmou as expectativas dos 12 pares. O artefato `pipeline-impact-validacao-050` contém os relatórios e o registro consolidado. Consulte também o [registro da avaliação](../../docs/PROTOCOLO-AVALIACAO.md#reexecução-da-versão-050-no-github-actions).

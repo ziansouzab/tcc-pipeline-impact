@@ -1,0 +1,1 @@
+[{"message":"property \"rotular\" is not defined in object type {organizar: {outputs: {}; result: string}}","filepath":"E05/after.yml","line":21,"column":21,"kind":"expression","snippet":"        ROTULO: ${{ needs.rotular.outputs.rotulo }}\n                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~","end_column":48}]

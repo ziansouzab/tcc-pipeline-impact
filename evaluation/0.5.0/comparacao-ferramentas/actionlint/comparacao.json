@@ -1,0 +1,251 @@
+{
+  "data_utc": "2026-11-27T16:15:17.728389+00:00",
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "actionlint": [
+    "1.7.12",
+    "installed by downloading from release page",
+    "built with go1.26.1 compiler for windows/amd64"
+  ],
+  "sha256_executavel_actionlint": "54ca21be3de4c7cfa26914aa8b61bd76bf573ef3caac5f80d110558cdf241718",
+  "commit_pipeline_impact": "257759e60c96fc1c23597d276ab54dfb3d996421",
+  "versao_pipeline_impact": "0.5.0",
+  "esquema_pipeline_impact": "0.6",
+  "sha256_expectativas": "00e7d5bacd4aaf92d3ea96cf0eb9aca710f8444b5d5d1255bfc6e9069d4ae8d9",
+  "sha256_resultado_pipeline_impact": "381572e799aa671d709b5c0c1aa16cc254c528e3cf4f5af2f0e425627bddd03f",
+  "casos": [
+    {
+      "caso": "E02",
+      "alteracao": "Remove aresta intermediária com consumidor inalterado.",
+      "actionlint": {
+        "before": {
+          "comando": [
+            "actionlint",
+            "-no-color",
+            "-shellcheck=",
+            "-pyflakes=",
+            "-format",
+            "{{json .}}",
+            "E02/before.yml"
+          ],
+          "codigo_saida": 0,
+          "stdout": "E02-before.stdout.json",
+          "stderr": "",
+          "sha256_entrada_antes": "0e0929c558b9ccef57e098b0dcf586a767996547d54f204ae232ca1dee01ead5",
+          "sha256_entrada_depois": "0e0929c558b9ccef57e098b0dcf586a767996547d54f204ae232ca1dee01ead5",
+          "diagnosticos": []
+        },
+        "after": {
+          "comando": [
+            "actionlint",
+            "-no-color",
+            "-shellcheck=",
+            "-pyflakes=",
+            "-format",
+            "{{json .}}",
+            "E02/after.yml"
+          ],
+          "codigo_saida": 0,
+          "stdout": "E02-after.stdout.json",
+          "stderr": "",
+          "sha256_entrada_antes": "73c4865c26f16de28144dff5fcb0763a2da1dee7deee52db5a60127a8eab93a4",
+          "sha256_entrada_depois": "73c4865c26f16de28144dff5fcb0763a2da1dee7deee52db5a60127a8eab93a4",
+          "diagnosticos": []
+        }
+      },
+      "pipeline_impact": {
+        "alertas_antes": [],
+        "alertas_depois": [
+          {
+            "regra": "R02_ARTIFACT_ORDER",
+            "local": {
+              "job": "consultar",
+              "step": 1
+            },
+            "contexto": null
+          }
+        ],
+        "vinculos": [
+          {
+            "tipo": "artifact_order_lost",
+            "alerta": {
+              "regra": "R02_ARTIFACT_ORDER",
+              "local": {
+                "job": "consultar",
+                "step": 1
+              },
+              "contexto": null
+            },
+            "mudanca_job": "preparar",
+            "evidencia": {
+              "artifact": "indice",
+              "producer_job": "gerar",
+              "consumer_job": "consultar",
+              "removed_edge": [
+                "gerar",
+                "preparar"
+              ],
+              "precedence_before": true,
+              "precedence_after": false,
+              "precedence_with_restored_edge": true
+            }
+          }
+        ],
+        "conforme_protocolo": true
+      }
+    },
+    {
+      "caso": "E05",
+      "alteracao": "Retira acesso direto ao output mantendo caminho transitivo.",
+      "actionlint": {
+        "before": {
+          "comando": [
+            "actionlint",
+            "-no-color",
+            "-shellcheck=",
+            "-pyflakes=",
+            "-format",
+            "{{json .}}",
+            "E05/before.yml"
+          ],
+          "codigo_saida": 0,
+          "stdout": "E05-before.stdout.json",
+          "stderr": "",
+          "sha256_entrada_antes": "65d2f211f2af402db43156257be9e4fa54f4060b91b8504644cb62a5b9897a86",
+          "sha256_entrada_depois": "65d2f211f2af402db43156257be9e4fa54f4060b91b8504644cb62a5b9897a86",
+          "diagnosticos": []
+        },
+        "after": {
+          "comando": [
+            "actionlint",
+            "-no-color",
+            "-shellcheck=",
+            "-pyflakes=",
+            "-format",
+            "{{json .}}",
+            "E05/after.yml"
+          ],
+          "codigo_saida": 1,
+          "stdout": "E05-after.stdout.json",
+          "stderr": "",
+          "sha256_entrada_antes": "3e7ec86b1c1644cad6499f2e799058f94e2fc874572a1d7791e91f302ad9892a",
+          "sha256_entrada_depois": "3e7ec86b1c1644cad6499f2e799058f94e2fc874572a1d7791e91f302ad9892a",
+          "diagnosticos": [
+            {
+              "message": "property \"rotular\" is not defined in object type {organizar: {outputs: {}; result: string}}",
+              "filepath": "E05/after.yml",
+              "line": 21,
+              "column": 21,
+              "kind": "expression",
+              "snippet": "        ROTULO: ${{ needs.rotular.outputs.rotulo }}\n                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+              "end_column": 48
+            }
+          ]
+        }
+      },
+      "pipeline_impact": {
+        "alertas_antes": [],
+        "alertas_depois": [
+          {
+            "regra": "R06_NEEDS_DIRECT_DEPENDENCY",
+            "local": {
+              "job": "resumir",
+              "field": "env",
+              "step": 1
+            },
+            "contexto": null
+          }
+        ],
+        "vinculos": [
+          {
+            "tipo": "direct_needs_lost",
+            "alerta": {
+              "regra": "R06_NEEDS_DIRECT_DEPENDENCY",
+              "local": {
+                "job": "resumir",
+                "field": "env",
+                "step": 1
+              },
+              "contexto": null
+            },
+            "mudanca_job": "resumir",
+            "evidencia": {
+              "producer_job": "rotular",
+              "consumer_job": "resumir",
+              "reference": "needs.rotular.outputs.rotulo",
+              "removed_edge": [
+                "rotular",
+                "resumir"
+              ],
+              "order_preserved": true
+            }
+          }
+        ],
+        "conforme_protocolo": true
+      }
+    },
+    {
+      "caso": "E09",
+      "alteracao": "Altera o nome de exibição de um job independente.",
+      "actionlint": {
+        "before": {
+          "comando": [
+            "actionlint",
+            "-no-color",
+            "-shellcheck=",
+            "-pyflakes=",
+            "-format",
+            "{{json .}}",
+            "E09/before.yml"
+          ],
+          "codigo_saida": 0,
+          "stdout": "E09-before.stdout.json",
+          "stderr": "",
+          "sha256_entrada_antes": "f25db99fe2e1786847f90a886df471b27fb4ea7e57ead9a471d69dc190791ba3",
+          "sha256_entrada_depois": "f25db99fe2e1786847f90a886df471b27fb4ea7e57ead9a471d69dc190791ba3",
+          "diagnosticos": []
+        },
+        "after": {
+          "comando": [
+            "actionlint",
+            "-no-color",
+            "-shellcheck=",
+            "-pyflakes=",
+            "-format",
+            "{{json .}}",
+            "E09/after.yml"
+          ],
+          "codigo_saida": 0,
+          "stdout": "E09-after.stdout.json",
+          "stderr": "",
+          "sha256_entrada_antes": "718d04a20910b46539749126d5603f3ebf1a89240435b8d029dfd5293608824f",
+          "sha256_entrada_depois": "718d04a20910b46539749126d5603f3ebf1a89240435b8d029dfd5293608824f",
+          "diagnosticos": []
+        }
+      },
+      "pipeline_impact": {
+        "alertas_antes": [
+          {
+            "regra": "R02_ARTIFACT_ORDER",
+            "local": {
+              "job": "ler",
+              "step": 1
+            },
+            "contexto": null
+          }
+        ],
+        "alertas_depois": [
+          {
+            "regra": "R02_ARTIFACT_ORDER",
+            "local": {
+              "job": "ler",
+              "step": 1
+            },
+            "contexto": null
+          }
+        ],
+        "vinculos": [],
+        "conforme_protocolo": true
+      }
+    }
+  ]
+}

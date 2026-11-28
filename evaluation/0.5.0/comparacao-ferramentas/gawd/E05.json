@@ -1,0 +1,1 @@
+[{"type": "changed", "old": {"path": "jobs.resumir.needs", "value": "['rotular', 'organizar']"}, "new": {"path": "jobs.resumir.needs", "value": "'organizar'"}}]
